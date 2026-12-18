@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I added a flowerpot. · mrdav30</title>
+  <meta name="description" content="Why did the skyline change? Try six seeds and see what happens when a flowerpot borrows a random number from the buildings.">
+  <link rel="canonical" href="https://mrdav30.github.io/demos/flowerpot/">
+  <meta name="theme-color" content="#060d19">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mrdav30.github.io/demos/flowerpot/">
+  <meta property="og:title" content="I added a flowerpot.">
+  <meta property="og:description" content="Why did the skyline change? Try six seeds and see what happens when a flowerpot borrows a random number from the buildings.">
+  <meta property="og:site_name" content="mrdav30 demos">
+  <meta property="og:image" content="https://mrdav30.github.io/demos/art/flowerpot.png">
+  <meta property="og:image:alt" content="A pink flower in an orange pot beside five towers at night.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@mrdav30_">
+  <meta name="twitter:title" content="I added a flowerpot.">
+  <meta name="twitter:description" content="Why did the skyline change? Try six seeds and see what happens when a flowerpot borrows a random number from the buildings.">
+  <meta name="twitter:image" content="https://mrdav30.github.io/demos/art/flowerpot.png">
+  <meta name="twitter:image:alt" content="A pink flower in an orange pot beside five towers at night.">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../mark.svg" width="36" height="36" alt="">mrdav30 <span>/ demos</span></a>
+  <nav aria-label="Profiles"><a href="https://github.com/mrdav30/demos">GitHub ↗</a><a href="https://x.com/mrdav30_">X ↗</a></nav>
+</header>
+<main>
+  <span class="tag">Procedural generation</span>
+  <h1>I added a flowerpot<span class="accent">.</span></h1>
+  <p class="intro">Why did the skyline change? Switch generators and watch the first number.</p>
+  <div class="experiment">
+    <div class="toolbar">
+      <div class="choices" role="group" aria-label="How to pick the pot color">
+        <button data-mode="baseline" aria-pressed="false">No pot</button>
+        <button data-mode="shared" aria-pressed="true">Shared RNG</button>
+        <button data-mode="split" aria-pressed="false">Separate RNGs</button>
+      </div>
+      <label>Seed <select id="seed"></select></label>
+    </div>
+    <section class="city" aria-label="Compare the two skylines">
+      <figure><figcaption>Original</figcaption><img id="original" width="960" height="1000" src="../art/2021-baseline.webp" alt="Towers with 5, 8, 4, 9 and 6 floors."></figure>
+      <figure><figcaption id="label">Shared RNG</figcaption><img id="current" width="960" height="1000" src="../art/2021-shared.webp" alt="An orange pot and towers with 8, 4, 9, 6 and 7 floors."></figure>
+    </section>
+    <div class="result" aria-live="polite" aria-atomic="true">
+      <strong id="score">5 of 5 heights changed</strong>
+      <p id="explain">The pot used the first number to pick its color. Every tower took the next number in line.</p>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to change the seed and compare generators.</noscript>
+  <section class="notes">
+    <h2>Who gets the first number?</h2>
+    <p>A random number generator (RNG) starts with a seed. Here, each tower takes one number for its floor count. When the pot goes first, it uses that first number for its color. Give the pot its own generator and the towers get their original numbers back.</p>
+    <p>Try seed <b>3371</b>. Two neighboring numbers are identical, so a tower can keep its height even when its turn in line changes.</p>
+    <p>These six examples use results from <a href="https://github.com/mrdav30/demos/blob/main/flowerpot/Street.cs">this little C# generator</a>. Inspired by <a href="https://x.com/_kzr/status/2133435857340375356">Keijiro Takahashi’s one-line seed</a>.</p>
+  </section>
+</main>
+<footer><a href="../">← All demos</a>
+  <a href="../triangle/">The triangle →</a>
+</footer>
+</body>
+</html>

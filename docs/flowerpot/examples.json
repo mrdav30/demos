@@ -1,0 +1,200 @@
+[
+  {
+    "seed": 2021,
+    "baseline": {
+      "color": 0,
+      "floors": [
+        5,
+        8,
+        4,
+        9,
+        6
+      ]
+    },
+    "shared": {
+      "color": 5,
+      "floors": [
+        8,
+        4,
+        9,
+        6,
+        7
+      ]
+    },
+    "split": {
+      "color": 5,
+      "floors": [
+        5,
+        8,
+        4,
+        9,
+        6
+      ]
+    }
+  },
+  {
+    "seed": 3371,
+    "baseline": {
+      "color": 0,
+      "floors": [
+        8,
+        9,
+        1,
+        1,
+        2
+      ]
+    },
+    "shared": {
+      "color": 8,
+      "floors": [
+        9,
+        1,
+        1,
+        2,
+        5
+      ]
+    },
+    "split": {
+      "color": 2,
+      "floors": [
+        8,
+        9,
+        1,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "seed": 42,
+    "baseline": {
+      "color": 0,
+      "floors": [
+        7,
+        2,
+        2,
+        5,
+        2
+      ]
+    },
+    "shared": {
+      "color": 7,
+      "floors": [
+        2,
+        2,
+        5,
+        2,
+        3
+      ]
+    },
+    "split": {
+      "color": 1,
+      "floors": [
+        7,
+        2,
+        2,
+        5,
+        2
+      ]
+    }
+  },
+  {
+    "seed": 30,
+    "baseline": {
+      "color": 0,
+      "floors": [
+        4,
+        6,
+        7,
+        9,
+        7
+      ]
+    },
+    "shared": {
+      "color": 4,
+      "floors": [
+        6,
+        7,
+        9,
+        7,
+        7
+      ]
+    },
+    "split": {
+      "color": 3,
+      "floors": [
+        4,
+        6,
+        7,
+        9,
+        7
+      ]
+    }
+  },
+  {
+    "seed": 17,
+    "baseline": {
+      "color": 0,
+      "floors": [
+        6,
+        8,
+        6,
+        2,
+        8
+      ]
+    },
+    "shared": {
+      "color": 6,
+      "floors": [
+        8,
+        6,
+        2,
+        8,
+        4
+      ]
+    },
+    "split": {
+      "color": 1,
+      "floors": [
+        6,
+        8,
+        6,
+        2,
+        8
+      ]
+    }
+  },
+  {
+    "seed": 91,
+    "baseline": {
+      "color": 0,
+      "floors": [
+        3,
+        5,
+        4,
+        9,
+        3
+      ]
+    },
+    "shared": {
+      "color": 3,
+      "floors": [
+        5,
+        4,
+        9,
+        3,
+        1
+      ]
+    },
+    "split": {
+      "color": 4,
+      "floors": [
+        3,
+        5,
+        4,
+        9,
+        3
+      ]
+    }
+  }
+]

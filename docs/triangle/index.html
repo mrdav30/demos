@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A triangle fooled me. · mrdav30</title>
+  <meta name="description" content="Follow the dot for one lap or two. See why checking every corner can still miss a repeated loop.">
+  <link rel="canonical" href="https://mrdav30.github.io/demos/triangle/">
+  <meta name="theme-color" content="#060d19">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mrdav30.github.io/demos/triangle/">
+  <meta property="og:title" content="A triangle fooled me.">
+  <meta property="og:description" content="Follow the dot for one lap or two. See why checking every corner can still miss a repeated loop.">
+  <meta property="og:site_name" content="mrdav30 demos">
+  <meta property="og:image" content="https://mrdav30.github.io/demos/art/triangle.png">
+  <meta property="og:image:alt" content="A violet dot laps a glowing teal triangle.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@mrdav30_">
+  <meta name="twitter:title" content="A triangle fooled me.">
+  <meta name="twitter:description" content="Follow the dot for one lap or two. See why checking every corner can still miss a repeated loop.">
+  <meta name="twitter:image" content="https://mrdav30.github.io/demos/art/triangle.png">
+  <meta name="twitter:image:alt" content="A violet dot laps a glowing teal triangle.">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../mark.svg" width="36" height="36" alt="">mrdav30 <span>/ demos</span></a>
+  <nav aria-label="Profiles"><a href="https://github.com/mrdav30/demos">GitHub ↗</a><a href="https://x.com/mrdav30_">X ↗</a></nav>
+</header>
+<main>
+  <span class="tag">Geometry</span>
+  <h1>A triangle fooled me<span class="accent">.</span></h1>
+  <p class="intro">Can a triangle take six left turns? Follow the dot.</p>
+  <div class="experiment">
+    <div class="toolbar">
+      <div class="choices" role="group" aria-label="Number of laps">
+        <button data-laps="1" aria-pressed="false">One lap</button>
+        <button data-laps="2" aria-pressed="true">Two laps</button>
+      </div>
+      <button id="play">▶ Trace</button>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 560 310" role="img" aria-label="Start at A on the left, travel right to B, climb to C, then descend to A. Both laps follow this route.">
+        <path d="M60 255 L500 255 L280 35 Z" fill="#45f3d00a" stroke="#425a79" stroke-width="3"/>
+        <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <path id="first" d="M60 255 L500 255 L280 35 Z" stroke="#45f3d0" stroke-width="10"/>
+          <path id="second" d="M60 255 L500 255 L280 35 Z" stroke="#b18aff" stroke-width="5"/>
+        </g>
+        <g fill="#f5faff" font-size="20" font-family="Consolas,monospace" text-anchor="middle">
+          <text x="42" y="286">A</text><text x="518" y="286">B</text><text x="280" y="21">C</text>
+          <text id="step" x="280" y="183">6 left turns</text>
+        </g>
+        <g fill="#060d19" stroke="#45f3d0" stroke-width="3">
+          <circle cx="60" cy="255" r="8"/><circle cx="500" cy="255" r="8"/><circle cx="280" cy="35" r="8"/>
+        </g>
+        <g id="dot" transform="translate(60 255)"><circle r="15" opacity=".38"/><circle r="9"/><circle r="5" fill="white"/></g>
+      </svg>
+      <label class="scrub"><span id="path">ABCABCA</span><input id="progress" type="range" min="0" max="600" value="600" aria-label="Trace position"></label>
+    </div>
+    <div class="result" aria-live="polite" aria-atomic="true">
+      <strong id="score">Six left turns. Two laps.</strong>
+      <p id="explain">Every turn looks right, but the same loop runs twice.</p>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to trace the triangle.</noscript>
+  <section class="notes">
+    <h2>What did the turn check miss?</h2>
+    <p>I wanted one strictly convex loop. Both trips turn left at every corner, so checking the turns alone let the second lap slip through.</p>
+    <p>Watch B to C. It’s the only uphill edge. The <a href="https://github.com/mrdav30/FixedMathSharp/blob/v9.2.0/src/FixedMathSharp/Geometry/Primitives/Relations/FixedConvex2dRelations.cs#L36-L60">FixedMathSharp 9.2.0 check</a> also counts switches between rising and non-rising edges, including the wraparound. One lap has two switches. Two laps have four.</p>
+    <p>This interactive sketch illustrates the <a href="https://github.com/mrdav30/FixedMathSharp/blob/v9.2.0/tests/FixedMathSharp.Tests/Geometry/Primitives/FixedConvex2dRelations.Tests.cs">regression case</a> in JavaScript.</p>
+  </section>
+</main>
+<footer><a href="../">← All demos</a>
+  <a href="../flowerpot/">The flowerpot →</a>
+</footer>
+</body>
+</html>

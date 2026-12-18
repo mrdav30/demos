@@ -1,0 +1,106 @@
+:root {
+  color-scheme: dark;
+  --ink: #060d19;
+  --teal: #45f3d0;
+  --violet: #c0a2ff;
+  --muted: #b6c7df;
+  --line: #27394e;
+  --mono: Consolas, 'SFMono-Regular', monospace;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0 auto;
+  width: min(92%, 1000px);
+  background: radial-gradient(ellipse at 18% 0%, #0f253c66, transparent 48%), var(--ink);
+  color: #f5faff;
+  font: 17px/1.55 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+}
+a { color: var(--teal); text-underline-offset: 4px }
+a:hover { color: white }
+header, footer, nav, .brand, .toolbar, .choices, .scrub {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+header, footer, .toolbar, .scrub { justify-content: space-between }
+header { padding: 20px 0; border-bottom: 1px solid var(--line) }
+header a, footer a { text-decoration: none; color: var(--muted) }
+.brand { gap: 9px; font-weight: 700; color: white; font-size: 20px }
+.brand span, footer span { color: #98add0; font-weight: 400 }
+footer { margin: 42px 0 0; border-top: 1px solid var(--line); padding: 22px 0; font-size: 16px }
+main { margin-top: clamp(22px, 4vh, 48px) }
+h1,h2,p,figure { margin: 0 }
+h1 { font-size: clamp(32px, 6.2vw, 60px); line-height: 1.12; letter-spacing: -.046em }
+h2 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.18; letter-spacing: -.035em }
+p { color: var(--muted) }
+.intro { font-size: clamp(16px, 2vw, 21px); margin: 10px 0 25px }
+.tag, figcaption { font: bold 15px var(--mono); letter-spacing: .09em; text-transform: uppercase }
+.tag { display: block; margin-bottom: 10px }
+.accent,.tag,.card b,figcaption,.result .match { color: var(--teal) }
+.card:nth-child(even) .tag,.card:nth-child(even) b,figure + figure figcaption { color: var(--violet) }
+.gallery,.city { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px }
+.card,.experiment {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0b1525;
+}
+.card { display: flex; flex-direction: column; color: white; text-decoration: none }
+.card:hover { border-color: var(--teal) }
+.card:nth-child(even):hover { border-color: var(--violet) }
+.card-text { padding: clamp(16px, 2.8vw, 30px); display: flex; flex: 1; flex-direction: column }
+.card-text p { margin: 12px 0 24px }
+.card-text b { margin-top: auto }
+img:not(.brand img) { width: 100%; height: auto; display: block }
+.toolbar { flex-wrap: wrap; padding: 14px 20px; gap: 12px; border-bottom: 1px solid var(--line) }
+.choices { gap: 6px }
+button,select {
+  color: #dce7fc;
+  background: #101e33;
+  border: 1px solid #384968;
+  border-radius: 9px;
+  font: 600 16px/1.4 'Segoe UI', system-ui, sans-serif;
+  min-height: 44px;
+  padding: 8px 13px;
+  cursor: pointer;
+}
+select { margin-left: 5px; font-family: var(--mono) }
+button[aria-pressed=true] { background: var(--teal); border-color: var(--teal); color: #071c25 }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px }
+button:hover,select:hover { border-color: var(--teal) }
+.city,.diagram { background: var(--ink); padding: 18px 10px 8px }
+.city { gap: 0 }
+figure { text-align: center; padding: 0 4%; min-width: 0 }
+figure img { max-width: min(100%, 45vh); margin: 0 auto }
+figure + figure { border-left: 1px solid var(--line) }
+.result { border-top: 1px solid var(--line); padding: 18px 24px }
+.result strong { color:#ffad73; font-size: clamp(20px,3.6vw,26px); letter-spacing: -.02em }
+.result p { margin-top: 3px }
+.notes { max-width: 72ch; margin: 32px auto 0 }
+.notes p { margin-top: 12px }
+.diagram { background-image: radial-gradient(#273955 1px, transparent 1px); background-size: 24px 24px }
+.diagram svg { width: 100%; max-width: 700px; display: block; margin: 0 auto }
+#dot { filter: drop-shadow(0 0 6px #71edff) }
+.scrub { margin: 6px auto; max-width: 640px; gap: 10px; padding: 0 8px }
+.scrub span { color: var(--teal); font: bold 18px var(--mono); min-width: 8ch }
+input { accent-color: var(--teal); flex: 1; min-width: 0; height: 32px; cursor: pointer }
+@media(max-width:700px) {
+  .gallery { grid-template-columns: 1fr }
+  .brand { gap: 5px; font-size: 16px }
+  .brand img { width: 29px; height: 29px }
+  header { gap: 6px; padding: 14px 0 }
+  nav,footer { font-size: 14px; gap: 10px }
+  body { width: 94%; font-size: 16px }
+  .toolbar { padding: 12px; gap: 10px }
+  .choices { gap: 4px; flex-wrap: wrap }
+  .toolbar:has(select) .choices { width: 100% }
+  button,select { font-size: clamp(12px, 3.5vw, 15px); padding: 8px 6px; flex-grow: 1 }
+  .result { padding: 12px 16px }
+  .city { padding: 16px 0 8px }
+  figure { padding: 0 1% }
+  figcaption { font-size: 12px }
+  .intro { margin-bottom: 16px }
+  .notes { padding: 0 6px }
+  .tag { font-size: 13px }
+}
