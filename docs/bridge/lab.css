@@ -1,0 +1,35 @@
+body {width:min(94%,1160px)}
+main {margin-top:clamp(18px,3vh,36px)}
+.layout {display:grid;grid-template-columns:minmax(0,1fr) 334px;gap:18px;align-items:start}
+canvas {display:block;width:100%;height:auto}
+.top,.controls,.fields label,.presets,.key {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top,.controls {padding:12px 18px}
+.controls {gap:10px;background:#0e1a2c}
+#play {color:#092032;background:var(--teal);border:0;min-width:88px}
+button:disabled {opacity:.45;cursor:default}
+#time,#count {font:600 17px var(--mono);white-space:nowrap}
+#time {color:var(--muted);min-width:7ch;text-align:right}
+#seek {width:0;flex:1}
+.result {min-height:128px;padding:14px 20px}
+.result strong {color:var(--teal);line-height:1.25}
+.setup {padding:20px}
+.setup h2 {font-size:25px}
+.presets {margin:15px 0 20px;gap:5px}
+.presets button {font-size:14px;padding:7px 8px;flex:1 1 auto;white-space:nowrap}
+.fields label {font-weight:600}
+.fields input {width:100%;margin:3px 0 9px}
+input[type=range] {height:36px}
+output {font:600 18px var(--mono)}
+label[for=left] {color:var(--teal)}
+label[for=right] {color:var(--violet)}
+#right {accent-color:var(--violet)}
+#delay {accent-color:#ffc27f;margin-bottom:0}
+#delayOut {font-size:15px;color:#ffc27f}
+.key {font-size:14px;color:var(--muted)}
+#tip {font-size:16px;border-top:1px solid var(--line);padding-top:14px;margin:18px 0 0}
+#tip b {color:#f5faff}
+#share {width:100%;margin-top:18px}
+.notes p b {color:white}
+@media(max-width:1010px){.layout{grid-template-columns:1fr}.setup{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.fields{grid-column:2;grid-row:1 / 6}.presets{margin-bottom:0}}
+@media(max-width:720px){.setup{display:block;padding:15px}.top,.controls{padding:10px;gap:6px}.choices{flex-wrap:nowrap}.top button{font-size:clamp(12px,3.4vw,15px);padding:7px}.presets{margin:10px 0 16px}#play{min-width:65px;flex:0}#step{flex:0}#count,#time{font-size:14px}.result{padding:13px;min-height:117px}.intro{margin:8px 0 16px}.layout{gap:14px}.result p{line-height:1.4;font-size:15px}}
+@media(max-width:420px){.top{flex-wrap:wrap}.top .choices{flex:1}.top button{white-space:nowrap;padding:6px 4px}#count{font-size:13px}.presets button{font-size:13px}}

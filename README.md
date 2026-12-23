@@ -2,6 +2,7 @@
 
 [Open the gallery](https://mrdav30.github.io/demos/)
 
+- [Who backs up?](https://mrdav30.github.io/demos/bridge/) Change the herd sizes, arrival gap and right of way on a one-lane bridge. Compare [a five-tick delay](https://mrdav30.github.io/demos/bridge/?delay=5) with four ticks. The [movement rules](docs/bridge/traffic.js) run locally in JavaScript.
 - [I added a flowerpot.](https://mrdav30.github.io/demos/flowerpot/) Change a single random draw and see what happens to a skyline. [Try seed 3371](https://mrdav30.github.io/demos/flowerpot/?seed=3371&mode=shared) to see two adjacent draws produce the same result.
 - [A triangle fooled me.](https://mrdav30.github.io/demos/triangle/) Trace the same boundary once or twice and compare the turns and climbs. This is a JavaScript illustration of a [FixedMathSharp regression](https://github.com/mrdav30/FixedMathSharp/blob/v9.2.0/tests/FixedMathSharp.Tests/Geometry/Primitives/FixedConvex2dRelations.Tests.cs).
 

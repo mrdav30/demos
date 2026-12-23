@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who backs up? · mrdav30</title>
+<meta name="description" content="Eleven elephants have a route across a one-lane bridge. Can you get them all across? Try changing the arrivals or reserving the bridge.">
+<meta name="theme-color" content="#060d19">
+<link rel="canonical" href="https://mrdav30.github.io/demos/bridge/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mrdav30 demos">
+<meta property="og:url" content="https://mrdav30.github.io/demos/bridge/">
+<meta property="og:title" content="Who backs up?">
+<meta property="og:description" content="Ten elephants going one way. One going the other. Can you get them all across?">
+<meta property="og:image" content="https://mrdav30.github.io/demos/art/bridge.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two elephants facing each other on a narrow bridge at sunset.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@mrdav30_">
+<meta name="twitter:title" content="Who backs up?">
+<meta name="twitter:description" content="Try your hand at directing elephant traffic.">
+<meta name="twitter:image" content="https://mrdav30.github.io/demos/art/bridge.png">
+<meta name="twitter:image:alt" content="Two elephants facing each other on a narrow bridge at sunset.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./lab.css">
+<link rel="icon" href="../mark.svg">
+</head>
+<body>
+<header>
+<a class="brand" href="../"><img src="../mark.svg" width="36" height="36" alt="">mrdav30 <span>/ demos</span></a>
+<nav aria-label="Profiles"><a href="https://github.com/mrdav30/demos">GitHub ↗</a><a href="https://x.com/mrdav30_">X ↗</a></nav>
+</header>
+<main>
+<h1>Who backs up<span class="accent">?</span></h1>
+<p class="intro">One narrow bridge. No passing. Apparently I forgot to teach elephants how to back up.</p>
+<div class="layout">
+<section class="experiment" aria-label="Bridge simulation">
+<div class="top"><div class="choices" role="group" aria-label="Traffic rule">
+<button data-mode="open" aria-pressed="true">Both ends open</button>
+<button data-mode="reserve" aria-pressed="false">Reserve bridge</button>
+</div><span id="count"></span></div>
+<canvas width="1080" height="520" role="img" aria-label="Elephants crossing a six-space wooden bridge. Arrows show the number waiting on each bank.">A one-lane bridge between two herds.</canvas>
+<div class="controls">
+<button id="play">Play</button>
+<button id="step" title="Advance one tick">Step</button>
+<input id="seek" aria-label="Simulation tick" type="range" min="0" max="3" value="0">
+<span id="time"></span>
+</div>
+<div class="result" role="status"><strong id="outcome"></strong><p id="reason"></p></div>
+<noscript>Enable JavaScript to run the bridge simulation.</noscript>
+</section>
+<aside class="experiment setup" aria-label="Experiment settings">
+<h2>Set the scene</h2>
+<div class="presets"><button id="empty">One way</button><button id="jam">Head-on</button><button id="late">Late arrival</button></div>
+<div class="fields">
+<label for="left">Left herd → <output id="leftOut" for="left"></output></label>
+<input type="range" min="0" max="12" id="left" value="10">
+<label for="right">← Right herd <output id="rightOut" for="right"></output></label>
+<input type="range" min="0" max="12" id="right" value="1">
+<label for="delay">Arrival gap <output id="delayOut" for="delay"></output></label>
+<input type="range" min="-18" max="18" id="delay" value="0">
+<div class="key"><span>Right first</span><span>Tie</span><span>Left first</span></div>
+</div>
+<p id="tip">Try <b>Late arrival</b>. Now move the gap from 5 ticks to 4. What changed?</p>
+<button id="share">Copy setup link</button>
+</aside>
+</div>
+<section class="notes">
+<h2>How the bridge works</h2>
+<p>The arrows count elephants waiting on each bank. Only the first in line is drawn. The lower paths are exits. Each tick, an elephant can move forward one space, follow a neighbor into a space it just left, or wait. Nobody can swap places.</p>
+<p><b>Both ends open.</b> Elephants already on the bridge move first, leaders before followers. Then each bank can send one elephant into an empty space. When two noses meet, neither can move. Even a perfect route won’t tell them who should have waited.</p>
+<p><b>Reserve bridge.</b> The first herd to arrive gets the whole crossing until the last member leaves. For simultaneous arrivals, the lowest unit ID wins. Here those IDs start on the left. It’s repeatable, though a permanent preference for one side wouldn’t be fair in a steady stream of traffic.</p>
+<p>This is my own small simulation, inspired by <a href="https://x.com/warsofempire/status/2134594660165357694">Wars of Empire’s ten elephants on a bridge</a>. I added the eleventh. <a href="https://github.com/mrdav30/demos/blob/main/docs/bridge/traffic.js">Read the movement rules on GitHub ↗</a></p>
+</section>
+</main>
+<footer><a href="../">← All experiments</a><a href="https://github.com/mrdav30">Dave Oravsky ↗</a></footer>
+<script src="./traffic.js"></script>
+<script src="./scene.js"></script>
+<script src="./lab.js"></script>
+</body>
+</html>
